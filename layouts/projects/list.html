@@ -2,35 +2,32 @@
 
 {{- define "content" -}}
 <link rel="stylesheet" href="/css/timeline.css">
-<link rel="stylesheet" href="/css/timeline-custom.css">
 <div class="page single projects">
     <h1 class="single-title">{{ .Title }}</h1>
     <div class="content">{{ .Content }}</div>
 
     <ul class="timeline">
     {{ range $i, $p := .Pages }}
-        <li{{ if not (modBool $i 2) }} class="timeline-inverted"{{ end }}>
+        <li class="timeline-item{{ if modBool $i 2 }} left{{ else }} right{{ end }}">
             <div class="timeline-badge {{ .Params.timeline_badge_color }}"><i class="fas {{ .Params.fontawesome_icon }}" aria-hidden="true"></i></div>
-            <div class="timeline-panel">
-                <div class="timeline-heading">
-                    <h3 class="timeline-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                    <p><small class="text-muted"><i class="far fa-clock" aria-hidden="true"></i> {{ .Date.Format "January 2006" }}</small></p>
-                </div>
-                <div class="timeline-body">
-                    {{ range .Resources.Match "featured" }}
-                    {{ $image := .Resize "x150" }}
-                    <a href="{{ $p.RelPermalink }}"><img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="Screenshot of {{ $p.Title }}"></a>
+            <article class="timeline-panel">
+                {{ with .Resources.GetMatch "featured" }}
+                {{ $image := .Resize "x150" }}
+                <a class="timeline-thumb" href="{{ $p.RelPermalink }}"><img src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}" alt="Screenshot of {{ $p.Title }}"></a>
+                {{ end }}
+                <h2 class="timeline-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <time class="timeline-date" datetime="{{ .Date.Format "2006-01" }}">{{ .Date.Format "January 2006" }}</time>
+                {{/* Short description if present, otherwise the start of the body */}}
+                {{ $text := .Description | default (.Plain | htmlUnescape) | strings.TrimSpace }}
+                {{ $short := $text | truncate 180 }}
+                <p>{{ $short }}{{ if ne (len $short) (len $text) }} <a class="timeline-more" href="{{ .RelPermalink }}" aria-label="Read more about {{ .Title }}">Read more</a>{{ end }}</p>
+                {{ with .Params.technologies }}
+                <ul class="timeline-tags" aria-label="Technologies">
+                    {{ range . }}<li>{{ . }}</li>
                     {{ end }}
-                    {{/* Show the short description if present, otherwise the whole body */}}
-                    {{ with .Description }}<p>{{ . }}</p>{{ else }}{{ .Content }}{{ end }}
-                    {{ with .Params.technologies }}
-                    <dl>
-                        <dt>Technologies</dt>
-                        <dd>{{ delimit . ", " }}</dd>
-                    </dl>
-                    {{ end }}
-                </div>
-            </div>
+                </ul>
+                {{ end }}
+            </article>
         </li>
     {{ end }}
     </ul>

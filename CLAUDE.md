@@ -27,7 +27,7 @@ This repo is **public**: keep secrets and private infrastructure details out of 
 - `content/projects/`: one entry per project. `content/quotes/`: old quote pages, with aliases for legacy `.php` URLs (keep the aliases)
 - `layouts/projects/`: this site's own templates. `list.html` is the timeline, `single.html` the detail page
 - `layouts/` (everything else): copies of theme files with small changes, see "Theme"
-- `static/css/timeline-custom.css`: site CSS for the timeline. `timeline.css` is the vendored original
+- `static/css/timeline.css`: site CSS for the projects timeline (light, dark and mobile)
 - `static/*.html` (`hotel-points`, `fourfeelings`, `xml-unescape`): standalone mini-apps that don't use Hugo templates. Plain HTML/JS, except `fourfeelings`, which still loads AngularJS 1.0.6 from a CDN
 - `themes/KeepIt`: third-party submodule. Never edit it; copy the file to the same path under `layouts/` and edit that
 
@@ -50,7 +50,7 @@ project_url: "https://example.com/"
 Longer body text for the detail page.
 ```
 
-- The timeline shows `description` if set, otherwise the whole body. The detail page shows the body, or `description` if there is no body.
+- The timeline shows `description` if set, otherwise the body, cut to about 180 characters with a "Read more" link. The detail page shows the body, or `description` if there is no body.
 - `resources` only works in a bundle (`<slug>/index.md`), not in a single `<slug>.md` file.
 - If a project's site goes away, remove `project_url` and keep the entry.
 
