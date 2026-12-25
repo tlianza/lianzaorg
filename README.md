@@ -14,5 +14,4 @@ Install Hugo (`brew install hugo`, or a [release binary](https://github.com/gohu
     hugo new projects/my-project
 
 #### Publishing
-    ./commit-gh-pages-files.sh
-    git push origin gh-pages
+Push or merge to `master`. GitHub Actions builds and publishes the site; pull requests are built but not published.

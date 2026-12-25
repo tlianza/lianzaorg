@@ -4,9 +4,9 @@ Tom Lianza's personal site: a static Hugo site, mostly a timeline of projects. I
 This repo is **public**: keep secrets and private infrastructure details out of it, including this file.
 
 ## Hosting
-- Live site = GitHub Pages serving the `gh-pages` branch (built output), behind Cloudflare. `master` is source only; pushing it deploys nothing.
+- Live site = GitHub Pages, behind Cloudflare, deployed by GitHub Actions. **Pushing or merging to `master` publishes the live site.**
 - `/blog/` is a separate WordPress install that is not in this repo. Don't create content under `/blog/`; links to it from here are fine.
-- `static/CNAME` sets the Pages custom domain and must end up in the published output.
+- The custom domain is set in the repo's Pages settings. `static/CNAME` is only used by branch-based Pages and is kept as a fallback.
 
 ## Build
 - Needs Hugo 0.173.1 or newer (the minimum is set in `config.toml`): a single binary from https://github.com/gohugoio/hugo/releases. Distro packages are usually too old. No Sass, Node or Go needed.
@@ -16,8 +16,11 @@ This repo is **public**: keep secrets and private infrastructure details out of 
 - After theme or config changes, also check the list of files in `public/` for anything unexpected.
 
 ## Deploy
-`./commit-gh-pages-files.sh` builds and commits to the local `gh-pages` branch, checked out as a worktree in `public/`. Then `git push origin gh-pages` publishes. That changes the live site, so only do it when asked.
-- First time in a clone, or if `public/` is plain build output, the script stops and prints the worktree setup command.
+`.github/workflows/site.yml` builds every pull request, and builds and publishes every push to `master`. It can also be run by hand from the Actions tab.
+- Requires Settings > Pages > Source to be "GitHub Actions".
+- To upgrade Hugo, change `HUGO_VERSION` and `HUGO_SHA256` together in the workflow, and `min` in `config.toml` if needed.
+- To roll back, revert the commit on `master`.
+- The `gh-pages` branch is the old, manually built output and is no longer used.
 
 ## Layout
 - `config.toml`: site config, menu, social links
