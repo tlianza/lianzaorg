@@ -57,6 +57,9 @@ disableKinds = ["taxonomy", "term"]
   [params.header]
     desktopMode = "normal"
     mobileMode = "normal"
+    # Short enough not to be cut off on phones; browser tabs use the full title
+    [params.header.title]
+      name = "Tom Lianza"
 
   [params.footer]
     since = 2012
