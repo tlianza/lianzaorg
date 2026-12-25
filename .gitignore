@@ -7,3 +7,4 @@ projects/css/*.map
 blog/
 public/
 resources/
+.hugo_build.lock

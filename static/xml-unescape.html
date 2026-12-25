@@ -1,31 +1,53 @@
-<script type="text/javascript">
-    function un()
-    {
-        var temp = document.getElementById("codeoutput");
-        temp.innerHTML = document.getElementById("xmlcode").value;
-        //temp.removeChild(temp.firstChild);
-        document.getElementById("urioutput").innerHTML = unescape(temp.innerHTML);
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unescape X/HTML</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 44rem; margin: 0 auto; padding: 1rem; }
+    label { display: block; margin-top: 1rem; }
+    textarea { box-sizing: border-box; width: 100%; height: 8rem; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>Unescape X/HTML</h1>
+  <p>Paste in some text that is escaped, and this will simply show you the xml-unescaped and url-unescaped equivalents.</p>
+
+  <form id="unescape">
+    <label for="xmlcode">Escaped text</label>
+    <textarea id="xmlcode"></textarea>
+    <input type="submit" value="Unescape">
+  </form>
+
+  <label for="codeoutput">XML Unescaped</label>
+  <textarea id="codeoutput" readonly></textarea>
+
+  <label for="urioutput">XML and URI Unescaped</label>
+  <textarea id="urioutput" readonly></textarea>
+
+  <script>
+    // A detached textarea decodes entities without running any markup in the input.
+    function xmlUnescape(text) {
+      const decoder = document.createElement('textarea');
+      decoder.innerHTML = text;
+      return decoder.value;
     }
-</script>
 
+    // Decode each run of %XX separately so one malformed run doesn't break the rest.
+    function uriUnescape(text) {
+      return text.replace(/(?:%[0-9a-f]{2})+/gi, (run) => {
+        try { return decodeURIComponent(run); } catch { return unescape(run); }
+      });
+    }
 
-<h1>Unescape X/HTML</h1>
-
-Paste in some text that is escaped, and this will simply show you the xml-unescaped and url-unescaped equivalents.
-
-<form action="#" onsubmit="un();return false;">
-    <div class="form-group">
-        <textarea id="xmlcode" class="form-control" ></textarea>
-        <input type="submit">
-    </div>
-</form>
-
-<div class="form-group">
-    <label for="codeoutput">XML Unescaped</label>
-    <textarea id="codeoutput" class="form-control"></textarea>
-</div>
-
-<div class="form-group">
-    <label for="urioutput">URI-unescaped</label>
-    <textarea id="urioutput" class="form-control"></textarea>
-</div>
+    document.getElementById('unescape').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const xml = xmlUnescape(document.getElementById('xmlcode').value);
+      document.getElementById('codeoutput').value = xml;
+      document.getElementById('urioutput').value = uriUnescape(xml);
+    });
+  </script>
+</body>
+</html>

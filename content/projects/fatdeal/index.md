@@ -5,7 +5,6 @@ date: 2000-11-01
 timeline_badge_color: "success"
 fontawesome_icon: "fa-search-dollar"
 technologies: ["ASP", "Microsoft SQL Server"]
-project_url: "http://fatdeal.com/"
 resources:
 - name: featured
   src: "images/screen_fatdeal.jpg"
