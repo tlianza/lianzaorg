@@ -27,7 +27,7 @@ This repo is **public**: keep secrets and private infrastructure details out of 
 - `content/projects/`: one entry per project. `content/quotes/`: old quote pages, with aliases for legacy `.php` URLs (keep the aliases)
 - `layouts/projects/`: this site's own templates. `list.html` is the timeline, `single.html` the detail page
 - `layouts/` (everything else): copies of theme files with small changes, see "Theme"
-- `static/css/timeline.css`: site CSS for the projects timeline (light, dark and mobile)
+- `assets/css/timeline.css`: site CSS for the projects timeline (light, dark and mobile)
 - `static/*.html` (`hotel-points`, `fourfeelings`, `xml-unescape`): standalone mini-apps that don't use Hugo templates. Plain HTML/JS, except `fourfeelings`, which still loads AngularJS 1.0.6 from a CDN
 - `themes/KeepIt`: third-party submodule. Never edit it; copy the file to the same path under `layouts/` and edit that
 
@@ -63,4 +63,5 @@ KeepIt was archived upstream in December 2026; the submodule is pinned to its fi
 - Theme features that compile Sass at build time (such as the music and `style` shortcodes) won't work without Dart Sass.
 
 ## Gotchas
+- Cloudflare and browsers can each cache CSS, JS and images for about 10 minutes, so right after a deploy new HTML can load with old CSS. Load site CSS/JS through `resources.Get ... | fingerprint` so its URL changes with its content. When checking a deploy, fetch the plain URL too: adding a query string bypasses the cache.
 - `static/fourfeelings.html` has no doctype, and its full-height layout depends on quirks mode. Adding a doctype needs a CSS fix too.

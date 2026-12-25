@@ -1,7 +1,10 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-<link rel="stylesheet" href="/css/timeline.css">
+{{/* The hash in the filename gets each change past Cloudflare and browser caches */}}
+{{- with resources.Get "css/timeline.css" | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
 <div class="page single projects">
     <h1 class="single-title">{{ .Title }}</h1>
     <div class="content">{{ .Content }}</div>
