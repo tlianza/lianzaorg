@@ -4,6 +4,9 @@ date: 2019-02-12
 timeline_badge_color: "primary"
 fontawesome_icon: "fa-ship"
 technologies: ["React"]
+resources:
+- name: featured
+  src: "images/ferry-schedule.png"
 project_url: "https://larkspurferry.com/"
 ---
 
