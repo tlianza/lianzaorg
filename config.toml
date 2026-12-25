@@ -1,29 +1,80 @@
 baseURL = "https://lianza.org/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Personal Website of Tom Lianza"
-theme = "KeepIt"
+enableRobotsTXT = true
 
-googleAnalytics = "UA-149162-1"
+# No content uses tags or categories
+disableKinds = ["taxonomy", "term"]
 
-# Disabled since it doesn't seem to load properly
-#disqusShortname = "tlianza"
+[module]
+  [module.hugoVersion]
+    min = "0.173.1"
+
+  # Import the theme piecemeal: it ships demo posts in content/ that would
+  # otherwise be published here, and a demo config (placeholder social links etc.).
+  [[module.imports]]
+    path = "KeepIt"
+    ignoreConfig = true
+    [[module.imports.mounts]]
+      source = "layouts"
+      target = "layouts"
+    [[module.imports.mounts]]
+      source = "i18n"
+      target = "i18n"
+    [[module.imports.mounts]]
+      source = "assets"
+      target = "assets"
+    [[module.imports.mounts]]
+      source = "static/lib/webfonts"
+      target = "static/lib/webfonts"
+
+# Several content files are .html, which Hugo blocks by default
+[security]
+  allowContent = ['! ^text/org$']
+
+# Allow raw HTML (e.g. <a> tags) in Markdown content
+[markup.goldmark.renderer]
+  unsafe = true
 
 [menu]
-  [[menu.main]]
-    name = "Blog"
-    url = "/blog/"
-    weight = 2
-
   [[menu.main]]
     name = "Projects"
     url = "/projects/"
     weight = 1
 
-[params]
-    since = 2012
-    avatar = "/images/tomavatar.jpg" # Author's avatar
+  [[menu.main]]
+    name = "Blog"
+    url = "/blog/"
+    weight = 2
 
-[params.social]
+[params]
+  defaultTheme = "auto"
+  dateFormat = "January 2006"
+
+  [params.author]
+    name = "Tom Lianza"
+
+  [params.header]
+    desktopMode = "normal"
+    mobileMode = "normal"
+
+  [params.footer]
+    since = 2012
+
+  [params.home.profile]
+    enable = true
+    avatarURL = "/images/tomavatar.jpg"
+    social = true
+  [params.home.posts]
+    enable = false
+
+  [params.page.code]
+    copy = false
+
+  [params.section]
+    dateFormat = "January 2006"
+
+  [params.social]
     GitHub = "tlianza"
     Linkedin = "tlianza"
     Twitter = "tlianza"
@@ -32,9 +83,6 @@ googleAnalytics = "UA-149162-1"
     Keybase = "tlianza"
     Bitbucket = "tlianza"
     Stackoverflow = "26624/tom-lianza"
-
-[params.gravatar]
-    email = "tom@lianza.org"
 
 [sitemap]
   changefreq = "monthly"
