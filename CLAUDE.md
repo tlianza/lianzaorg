@@ -52,6 +52,7 @@ Longer body text for the detail page.
 
 - The timeline shows `description` if set, otherwise the body, cut to about 180 characters with a "Read more" link. The detail page shows the body, or `description` if there is no body.
 - `resources` only works in a bundle (`<slug>/index.md`), not in a single `<slug>.md` file.
+- For extra images in the body, use a plain `<img src="images/..." alt="...">`: the theme stretches Markdown images and drops their alt text.
 - If a project's site goes away, remove `project_url` and keep the entry.
 
 ## Theme

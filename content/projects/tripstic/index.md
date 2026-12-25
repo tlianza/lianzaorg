@@ -7,7 +7,7 @@ timeline_badge_color: "danger"
 fontawesome_icon: "fa-plane"
 resources:
 - name: featured
-  src: "images/tripstic.png"
+  src: "images/tripstic.jpg"
 project_url: "https://tripstic.com/"
 ---
 
